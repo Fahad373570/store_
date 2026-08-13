@@ -6,14 +6,14 @@ import productRoutes from './routes/product.route.js';
 
 dotenv.config();
 
+const app = express();
+app.use(express.json());
 app.use((req, res, next) => {
-    if(!isConnected){
+    if(!getIsConnected()){
         connectToMongoDB();
     }
     next();
 });
-const app = express();
-app.use(express.json());
 // const PORT = process.env.PORT || 3001;
 const __dirname = path.resolve();
 
