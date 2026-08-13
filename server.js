@@ -3,13 +3,12 @@ import dotenv from "dotenv";
 import path from "path";
 import { connectToMongoDB, isConnected } from './config/db.js';
 import productRoutes from './routes/product.route.js';
-
 dotenv.config();
 
 const app = express();
 app.use(express.json());
 app.use((req, res, next) => {
-    if(!getIsConnected()){
+    if(!isConnected){
         connectToMongoDB();
     }
     next();
