@@ -17,7 +17,7 @@ app.use((req, res, next) => {
     next();
 });
 
-const PORT = process.env.PORT || 3001;
+// const PORT = process.env.PORT || 3001;
 const __dirname = path.resolve();
 
 app.use("/products", productRoutes);
@@ -32,6 +32,8 @@ if (process.env.NODE_ENV === "production") {
     });
 }
 
-app.listen(PORT, () => {
-    console.log("Server is running on port: " + PORT);
-});
+// app.listen(PORT, () => {
+//     console.log("Server is running on port: " + PORT);
+// });
+
+export default app;
