@@ -14,12 +14,11 @@ let isConnected = false;
 
 export async function connectToMongoDB(){
     try{
-        await mongoose.connect(process.env.MONGODB_URI);
+        await mongoose.connect(process.env.MONGODB_URI)
         isConnected = true;
         console.log("MongoDB connected successfully");
     }catch(error){
         console.error("Error connecting to MongoDB:", error);
     }
 };
-
 export { isConnected };

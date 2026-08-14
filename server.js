@@ -5,22 +5,23 @@ import path from "path";
 import { connectToMongoDB, isConnected } from "./config/db.js";
 import productRoutes from "./routes/product.route.js";
 dotenv.config();
-app.use(cors());
+
 
 const app = express();
+
 app.use(express.json());
+app.use(cors());
 
 const __dirname = path.resolve();
-app.use((req, res, next) => {
+
+app.use(async (req, res, next) => {  // ← Make middleware async
     if (!isConnected) {
-        connectToMongoDB();
+        await connectToMongoDB();  // ← NOW we wait for the Promise!
     }
-    next();
+    next();  // Only runs after connection completes
 });
+
 app.use("/products", productRoutes);
 
-// app.listen(PORT, () => {
-//     console.log("Server is running on port: " + PORT);
-// });
 
 export default app;
