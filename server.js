@@ -14,9 +14,9 @@ app.use(cors());
 
 const __dirname = path.resolve();
 
-app.use(async (req, res, next) => {  // ← Make middleware async
+app.use((req, res, next) => {  // ← Make middleware async
     if (!isConnected) {
-        await connectToMongoDB();  // ← NOW we wait for the Promise!
+        connectToMongoDB();  // ← NOW we wait for the Promise!
     }
     next();  // Only runs after connection completes
 });
